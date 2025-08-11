@@ -1,0 +1,19 @@
+class Solution(object):
+    def firstMissingPositive(self, nums):
+        n = len(nums)
+
+        # Put each number x in position x-1 whenever possible
+        for i in range(n):
+            # while nums[i] is a positive integer within [1..n]
+            # and isn't already in its correct place, swap it to its place
+            while 1 <= nums[i] <= n and nums[nums[i] - 1] != nums[i]:
+                correct_idx = nums[i] - 1
+                nums[i], nums[correct_idx] = nums[correct_idx], nums[i]
+
+        # After placement, the first index i where nums[i] != i+1 is the answer
+        for i in range(n):
+            if nums[i] != i + 1:
+                return i + 1
+
+        # If all 1..n are present, the answer is n+1
+        return n + 1
